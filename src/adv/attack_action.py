@@ -307,8 +307,9 @@ def attack_pgd_action_only(model, batch, actions, learner, attack_config, t):
         else:
             mix_value_adv = learner.mixer(critic_out_adv.view(batch.batch_size, -1, 1), batch["state"][:, t:t + 1])
         #mix_value_adv = learner.mixer(critic_out_adv.view(batch.batch_size, -1, 1), batch["state"][:, t:t + 1])
-        distance = torch.norm(original_actions - perturbed_actions_step, p=2)
-        loss = (-mix_value_adv.sum()*0.01+distance*0.99)
+        #distance = torch.norm(original_actions - perturbed_actions_step, p=2)
+        #loss = (-mix_value_adv.sum()*0.01+distance*0.99)
+        loss = -mix_value_adv.sum()
         #print(i,"loss",loss)
         loss.backward()
         learner.critic_optimiser.zero_grad()
